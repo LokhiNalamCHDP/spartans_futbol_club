@@ -49,6 +49,9 @@ export default function UsysE64() {
           <div className="mt-8 text-center">
             <a 
               href="/contact" 
+              onClick={() => {
+                window.location.href = '/contact';
+              }}
               className="inline-block bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
             >
               Contact Us Today
@@ -66,12 +69,11 @@ export default function UsysE64() {
           <div className="bg-gray-50 p-6 rounded-xl mb-8">
             <h3 className="text-xl font-semibold text-gray-800 mb-4">Elite 64 Regional League Links</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <a href="#" className="text-blue-600 hover:underline">Info Guide</a>
-              <a href="#" className="text-blue-600 hover:underline">Game Schedules</a>
-              <a href="#" className="text-blue-600 hover:underline">League Rules</a>
-              <a href="#" className="text-blue-600 hover:underline">League Resources / Social Media</a>
-              <a href="#" className="text-blue-600 hover:underline">College Coaches & Scouts</a>
-              <a href="#" className="text-blue-600 hover:underline">Referee Payments</a>
+              <a href="https://www.thenationalleague.com/elite-64-regional-league-info-guide/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Info Guide</a>
+              <a href="https://www.thenationalleague.com/schedules-results-2024-2025/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Game Schedules</a>
+              <a href="https://www.thenationalleague.com/elite-64-regional-league-rules/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">League Rules</a>
+              <a href="https://www.thenationalleague.com/elite-64-regional-league-resources/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">League Resources / Social Media</a>
+              <a href="https://www.thenationalleague.com/college-coaches-scouts/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">College Coaches & Scouts</a>
             </div>
           </div>
 

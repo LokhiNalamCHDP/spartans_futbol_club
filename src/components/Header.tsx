@@ -71,6 +71,15 @@ export default function Header({ onNavigate }: HeaderProps) {
               </button>
               <button 
                 onClick={() => {
+                  onNavigate('club-officials-coaches');
+                  setIsMoreOpen(false);
+                }}
+                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                Club Officials and Coaches
+              </button>
+              <button 
+                onClick={() => {
                   onNavigate('placements');
                   setIsMoreOpen(false);
                 }}
@@ -116,6 +125,12 @@ export default function Header({ onNavigate }: HeaderProps) {
               className="block w-full text-left text-gray-600 py-2"
             >
               Contact Us
+            </button>
+            <button 
+              onClick={() => { onNavigate('club-officials-coaches'); setIsOpen(false); }} 
+              className="block w-full text-left text-gray-600 py-2"
+            >
+              Club Officials and Coaches
             </button>
             <button 
               onClick={() => { onNavigate('placements'); setIsOpen(false); }} 

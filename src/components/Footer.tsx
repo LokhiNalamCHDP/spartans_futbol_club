@@ -67,6 +67,17 @@ export default function Footer() {
 
         {/* Bottom Copyright */}
         <div className="border-t border-gray-800 pt-8 text-center">
+          <p className="text-gray-400 text-sm mb-2">
+            BYLAWS:{' '}
+            <a
+              href="/bylaws"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-200 hover:underline"
+            >
+              Spartans Soccer Club Academy
+            </a>
+          </p>
           <p className="text-gray-400 text-sm">
             Copyright © 2025 Spartans Futbol Club - All Rights Reserved.
           </p>

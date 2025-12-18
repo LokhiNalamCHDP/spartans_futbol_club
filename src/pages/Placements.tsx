@@ -13,6 +13,10 @@ export default function Placements() {
     phone: ''
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -21,18 +25,69 @@ export default function Placements() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you for your registration! We will be in touch soon.');
+    setSubmitError(null);
+    setSubmitSuccess(false);
+
+    const endpoint = import.meta.env.VITE_PLACEMENTS_ENDPOINT as string | undefined;
+    const url = import.meta.env.DEV ? '/api/placements' : endpoint;
+
+    if (!url) {
+      setSubmitError('Missing placements endpoint. Set VITE_PLACEMENTS_ENDPOINT in your environment.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ...formData,
+          page: window.location.href,
+          createdAt: new Date().toISOString()
+        })
+      });
+
+      const responseText = await res.text().catch(() => '');
+      if (!res.ok) {
+        throw new Error(responseText || `Request failed (${res.status})`);
+      }
+
+      setSubmitSuccess(true);
+      setFormData({
+        email: '',
+        playerName: '',
+        birthDate: '',
+        gender: '',
+        lastTeam: '',
+        positions: '',
+        parentsNames: '',
+        address: '',
+        phone: ''
+      });
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Failed to submit form');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="min-h-screen bg-white pt-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         <h1 className="text-2xl font-bold mb-6 text-center">
-          Spartans FC Tryouts 2024-2025 Registration
+          Spartans FC Tryouts Registration
         </h1>
+
+        {submitError && (
+          <div className="mb-6 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
+            {submitError}
+          </div>
+        )}
         
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email */}
@@ -193,11 +248,19 @@ export default function Placements() {
               The Spartans Board of Directors would like to thank you for your participation in this years Player Placements. If you would like to volunteer to participate as a coach, manager or in some other capacity, please contact any board member at{' '}
               <a href="https://www.fcspartans.org" className="text-yellow-600 hover:underline">www.fcspartans.org</a>
             </p>
+
+            {submitSuccess && (
+              <div className="mb-6 text-sm text-green-700 bg-green-50 border border-green-100 rounded-lg px-4 py-3">
+                Thanks! Your registration was sent.
+              </div>
+            )}
+
             <button
               type="submit"
+              disabled={isSubmitting}
               className="w-full py-2 px-4 bg-yellow-400 text-gray-900 rounded font-semibold hover:bg-yellow-500 transition-colors"
             >
-              Submit
+              {isSubmitting ? 'Submitting…' : 'Submit'}
             </button>
           </div>
         </form>

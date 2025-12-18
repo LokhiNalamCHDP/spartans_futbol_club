@@ -22,6 +22,8 @@ import Placements from './pages/Placements';
 import UsysE64 from './pages/UsysE64';
 import ComingSoon from './pages/ComingSoon';
 import YouthAcademyRegistration from './pages/YouthAcademyRegistration';
+import ClubOfficialsAndCoaches from './pages/ClubOfficialsAndCoaches';
+import Bylaws from './pages/Bylaws';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -54,6 +56,10 @@ export default function App() {
       setCurrentPage('coming-soon');
     } else if (path === '/youthacademy-registration') {
       setCurrentPage('youth-academy-registration');
+    } else if (path === '/club-officials-coaches') {
+      setCurrentPage('club-officials-coaches');
+    } else if (path === '/bylaws') {
+      setCurrentPage('bylaws');
     } else {
       setCurrentPage('home');
     }
@@ -78,6 +84,8 @@ export default function App() {
       'usys-e64': '/usys-e64',
       'coming-soon': '/comingsoon',
       'youth-academy-registration': '/youthacademy-registration',
+      'club-officials-coaches': '/club-officials-coaches',
+      'bylaws': '/bylaws',
       'home': '/'
     };
     
@@ -170,6 +178,16 @@ export default function App() {
       ) : currentPage === 'youth-academy-registration' ? (
         <>
           <YouthAcademyRegistration />
+          <Footer />
+        </>
+      ) : currentPage === 'club-officials-coaches' ? (
+        <>
+          <ClubOfficialsAndCoaches />
+          <Footer />
+        </>
+      ) : currentPage === 'bylaws' ? (
+        <>
+          <Bylaws />
           <Footer />
         </>
       ) : null}
