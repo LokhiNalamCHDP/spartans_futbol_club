@@ -41,6 +41,7 @@ export default function Header({ onNavigate }: HeaderProps) {
           <button onClick={() => onNavigate('home')} className="text-black font-medium hover:text-gray-600">Home</button>
           <button onClick={() => onNavigate('national-championship')} className="text-gray-600 hover:text-black">National Championship</button>
           <button onClick={() => onNavigate('youth-academy')} className="text-gray-600 hover:text-black">Youth Academy</button>
+          <button onClick={() => onNavigate('leagues-placements')} className="text-gray-600 hover:text-black">Leagues & Placements</button>
           <button onClick={() => onNavigate('media')} className="text-gray-600 hover:text-black">Media</button>
           <button onClick={() => onNavigate('about')} className="text-gray-600 hover:text-black">About Us</button>
           <button onClick={() => onNavigate('sponsor')} className="text-gray-600 hover:text-black">Sponsor</button>
@@ -116,6 +117,7 @@ export default function Header({ onNavigate }: HeaderProps) {
           <button onClick={() => { onNavigate('home'); setIsOpen(false); }} className="block w-full text-left text-black font-medium">Home</button>
           <button onClick={() => { onNavigate('national-championship'); setIsOpen(false); }} className="block w-full text-left text-gray-600">National Championship</button>
           <button onClick={() => { onNavigate('youth-academy'); setIsOpen(false); }} className="block w-full text-left text-gray-600">Youth Academy</button>
+          <button onClick={() => { onNavigate('leagues-placements'); setIsOpen(false); }} className="block w-full text-left text-gray-600">Leagues & Placements</button>
           <button onClick={() => { onNavigate('media'); setIsOpen(false); }} className="block w-full text-left text-gray-600">Media</button>
           <button onClick={() => { onNavigate('about'); setIsOpen(false); }} className="block w-full text-left text-gray-600">About Us</button>
           <button onClick={() => { onNavigate('sponsor'); setIsOpen(false); }} className="block w-full text-left text-gray-600">Sponsor</button>

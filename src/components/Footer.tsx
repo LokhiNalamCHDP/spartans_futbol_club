@@ -1,4 +1,71 @@
+import { useState } from 'react';
+
 export default function Footer() {
+	const [email, setEmail] = useState('');
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submitError, setSubmitError] = useState<string | null>(null);
+	const [submitSuccess, setSubmitSuccess] = useState(false);
+
+	const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setSubmitError(null);
+		setSubmitSuccess(false);
+
+		const endpoint = (import.meta.env.VITE_NEWSLETTER_ENDPOINT as string | undefined) ??
+			'https://script.google.com/macros/s/AKfycbyYNVpH3Q-X1grLeWYYrU3s3CsCVbq0H6BWZbMEoan__fZ1DEXt-e5j76V_lI5z8Ztz/exec';
+		const url = import.meta.env.DEV ? '/api/newsletter' : endpoint;
+
+		const requestId = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+		if (!url) {
+			setSubmitError('Missing newsletter endpoint. Set VITE_NEWSLETTER_ENDPOINT in your environment.');
+			return;
+		}
+
+		setIsSubmitting(true);
+		try {
+			console.groupCollapsed(`[Newsletter] submit start (${requestId})`);
+			console.log('mode', import.meta.env.MODE);
+			console.log('dev', import.meta.env.DEV);
+			console.log('url', url);
+			if (!import.meta.env.DEV) {
+				console.log('endpoint', endpoint);
+			}
+
+			const res = await fetch(url, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({
+					email,
+					page: window.location.href,
+					createdAt: new Date().toISOString()
+				})
+			});
+
+			console.log('status', res.status, res.statusText);
+			console.log('response headers', {
+				'content-type': res.headers.get('content-type'),
+				location: res.headers.get('location'),
+			});
+
+			const responseText = await res.text().catch(() => '');
+			console.log('response body', responseText);
+			if (!res.ok) {
+				throw new Error(responseText || `Request failed (${res.status})`);
+			}
+
+			setSubmitSuccess(true);
+			setEmail('');
+		} catch (err) {
+			setSubmitError(err instanceof Error ? err.message : 'Failed to submit form');
+		} finally {
+			console.groupEnd();
+			setIsSubmitting(false);
+		}
+	};
+
   return (
     <footer className="bg-black text-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -49,17 +116,34 @@ export default function Footer() {
             <p className="text-gray-400 text-sm">
               Sign up to hear from us about games, tryouts, and special events.
             </p>
-            <form className="space-y-3">
+            <form className="space-y-3" onSubmit={handleNewsletterSubmit}>
               <input
                 type="email"
                 placeholder="Email Address"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-white/40 transition-colors"
               />
+
+              {submitError && (
+                <div className="text-sm text-red-300 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+                  {submitError}
+                </div>
+              )}
+
+              {submitSuccess && (
+                <div className="text-sm text-green-300 bg-green-500/10 border border-green-500/20 rounded-lg px-4 py-3">
+                  Thanks! You’re subscribed.
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+                disabled={isSubmitting}
+                className="w-full bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Sign up
+                {isSubmitting ? 'Signing up…' : 'Sign up'}
               </button>
             </form>
           </div>

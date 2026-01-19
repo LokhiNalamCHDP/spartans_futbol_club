@@ -5,6 +5,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
   const sheetsTarget = env.VITE_GOOGLE_SHEETS_ENDPOINT
   const sheetsUrl = sheetsTarget ? new URL(sheetsTarget) : null
+  const newsletterTarget = env.VITE_NEWSLETTER_ENDPOINT
+  const newsletterUrl = newsletterTarget ? new URL(newsletterTarget) : null
   const placementsTarget = env.VITE_PLACEMENTS_ENDPOINT
   const placementsUrl = placementsTarget ? new URL(placementsTarget) : null
 
@@ -14,7 +16,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       open: true,
       proxy:
-        sheetsUrl || placementsUrl
+        sheetsUrl || newsletterUrl || placementsUrl
           ? {
               ...(sheetsUrl
                 ? {
@@ -41,6 +43,16 @@ export default defineConfig(({ mode }) => {
                           console.log(`[proxy:/api/sheets] error`, (err as Error).message, req.method, req.url)
                         })
                       },
+                    },
+                  }
+                : {}),
+              ...(newsletterUrl
+                ? {
+                    '/api/newsletter': {
+                      target: `${newsletterUrl.protocol}//${newsletterUrl.host}`,
+                      changeOrigin: true,
+                      secure: true,
+                      rewrite: () => `${newsletterUrl.pathname}${newsletterUrl.search}`,
                     },
                   }
                 : {}),

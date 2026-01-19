@@ -19,6 +19,7 @@ import About from './pages/About';
 import Sponsor from './pages/Sponsor';
 import ContactUs from './pages/ContactUs';
 import Placements from './pages/Placements';
+import LeaguesPlacements from './pages/LeaguesPlacements';
 import UsysE64 from './pages/UsysE64';
 import ComingSoon from './pages/ComingSoon';
 import YouthAcademyRegistration from './pages/YouthAcademyRegistration';
@@ -34,6 +35,8 @@ export default function App() {
       setCurrentPage('national-championship');
     } else if (path === '/youthacademy') {
       setCurrentPage('youth-academy');
+    } else if (path === '/leagues-placements') {
+      setCurrentPage('leagues-placements');
     } else if (path === '/statecompetition') {
       setCurrentPage('state-competition');
     } else if (path === '/regionalcompetition') {
@@ -73,6 +76,7 @@ export default function App() {
     const routes: { [key: string]: string } = {
       'national-championship': '/nationalchampionship',
       'youth-academy': '/youthacademy',
+      'leagues-placements': '/leagues-placements',
       'state-competition': '/statecompetition',
       'regional-competition': '/regionalcompetition',
       'national-competition': '/nationalcompetition',
@@ -123,6 +127,11 @@ export default function App() {
       ) : currentPage === 'youth-academy' ? (
         <>
           <YouthAcademy />
+          <Footer />
+        </>
+      ) : currentPage === 'leagues-placements' ? (
+        <>
+          <LeaguesPlacements />
           <Footer />
         </>
       ) : currentPage === 'state-competition' ? (
